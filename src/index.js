@@ -1,39 +1,40 @@
-let V = 93
-let D = 17
+let vitoria = 50
+let derrota = 17
+
+let resposta = ranking(vitoria, derrota)
+
+console.log (`O herói tem saldo de ${resposta[0]} e está no nível ${resposta[1]}`)
+
 
 function ranking(V, D) {
 
     let saldo = V - D
     let nivel
 
-    switch (true) {
-
-        case saldo <= 10:
-        nivel = "Ferro"
-        break;
-
-        case saldo >= 11 && saldo <= 20:
+    if (saldo<=10) 
+    {
         nivel = "Bronze"
-        break;
-
-        case saldo >= 21 && saldo <= 50:
+    } 
+    else if (saldo >= 11 && saldo <= 20) 
+    {
+        nivel = "Bronze"
+    } 
+    else if (saldo >= 51 && saldo <= 80)
+    {
         nivel = "Prata"
-        break;
-
-        case saldo >= 51 && saldo <= 80:
-        nivel = "Ouro"
-        break;
-       
-        case saldo >= 81 && saldo <= 90:
-        nivel = "diamante"
-        break;
-    
-        case saldo >= 91 && saldo <= 100:
+    } 
+    else if (saldo >= 81 && saldo <= 90) 
+    {
+        nivel = "Diamante"
+    } 
+    else if (saldo >= 91 && saldo <= 100) 
+    {
         nivel = "Lendário"
-        break;
+    } 
+    else (saldo >= 101) 
+    {
+        nivel = "Imortal"
     }
-
+    
     return [saldo, nivel]
 }
-
-console.log (`O herói tem saldo de ${return0} e está no nível ${return1}`)
